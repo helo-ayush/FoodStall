@@ -10,7 +10,13 @@ Use Node 22.13+ or Node 24 with npm. On Windows, double-click `Start-Daily-Routi
 
 For a manual start, run `npm install` in a fresh copy, then run `npm run dev -- --hostname 127.0.0.1`. Customer and staff demo logins are independent even in the same browser. Both tabs share menu, order and membership records.
 
-Leave the environment file unset for this local demo. Customer checkout and the staff sign-in page each provide a demo login. Payment is simulated. The demo stores orders, users, plans, settings and uploads in the local .data folder. A server restart can sign you out without losing records. To start again, stop the local server and rename .data to a backup name. Demo access is for localhost or 127.0.0.1 only. Never proxy the demo to a public host: the check reads the Host header, which a proxy can rewrite. `npm run dev` and `npm start` listen on this computer only.
+Leave the environment file unset for this local demo. Customer checkout and the staff sign-in page each provide a demo login. Payment is simulated. The demo stores orders, users, plans, settings and uploads in the local .data folder. A server restart can sign you out without losing records. To start again, stop the local server and rename .data to a backup name. On your own computer the demo answers to localhost or 127.0.0.1 only, apart from the Vercel preview below. Never proxy it to a public host: the check reads the Host header, which a proxy can rewrite. `npm run dev` and `npm start` listen on this computer only.
+
+## Preview it on Vercel
+
+Import the repository into Vercel and deploy. No environment variables are needed: without STALL_MODE=live the site runs as the demo, with simulated sign-in, payment and WhatsApp.
+
+It is a preview, not a stall. Anyone with the link can open the owner side, so do not type real phone numbers into it. Orders and changes are kept in Vercel's temporary folder: they go back to the sample data after a quiet spell or a new deployment, and two visitors may briefly see different data.
 
 ## What the customer gets
 

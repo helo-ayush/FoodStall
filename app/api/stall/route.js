@@ -17,6 +17,7 @@ import {
   store,
   secret,
   demo,
+  hosted,
   checkHost,
   imageStore,
 } from "../../../lib/store.mjs";
@@ -73,15 +74,38 @@ async function actor(req) {
     const staff = sessionName(req) === "stall-admin";
     if (staff && (!payload.admin || (!demo && !allowedAdmin(payload.email))))
       return null;
-    return { id: payload.sub, admin: staff && !!payload.admin };
+    return {
+      id: payload.sub,
+      admin: staff && !!payload.admin,
+      email: payload.email,
+      name: payload.name,
+    };
   } catch {
     return null;
   }
 }
+// A hosted demo can run as several copies, each starting from the sample data,
+// so the copy that answers may not have met a signed-in visitor yet.
+async function remember(who) {
+  if (!hosted || !who?.email || who.admin) return;
+  const known = (db) => db.users.some((u) => u.id === who.id);
+  if (known(await store(null, {}))) return;
+  await store((db) => {
+    if (!known(db))
+      db.users.push({
+        id: who.id,
+        name: who.name || who.email,
+        email: who.email,
+        phone: "",
+        optIn: false,
+        onboarded: true,
+      });
+  });
+}
 async function sign(req, user, admin) {
   const out = respond({ ok: true, admin, onboarded: !!user?.onboarded });
   const jwt = user
-    ? await new SignJWT({ admin, email: user.email })
+    ? await new SignJWT({ admin, email: user.email, name: user.name })
         .setSubject(user.id)
         .setProtectedHeader({ alg: "HS256" })
         .setIssuedAt()
@@ -90,7 +114,9 @@ async function sign(req, user, admin) {
     : "";
   out.cookies.set(sessionName(req), jwt, {
     httpOnly: true,
-    secure: !demo && env.APP_ORIGIN?.startsWith("https://"),
+    secure: demo
+      ? req.headers.get("x-forwarded-proto") === "https"
+      : env.APP_ORIGIN?.startsWith("https://"),
     sameSite: "lax",
     maxAge: user ? 604800 : 0,
     path: "/",
@@ -154,8 +180,9 @@ export async function GET(req) {
         ready: tokens("Ready"),
       });
     }
-    const who = await actor(req),
-      admin = !!who?.admin && req.nextUrl.searchParams.has("admin"),
+    const who = await actor(req);
+    await remember(who);
+    const admin = !!who?.admin && req.nextUrl.searchParams.has("admin"),
       db = await store(null, { admin, user: who?.id, holds: true });
     const today = businessDay(db.settings);
     const details = (u) => ({ ...u, ...progress(db, u.id, today) });
@@ -421,14 +448,15 @@ export async function POST(req) {
       return respond({ ok: true });
     }
     const origin = req.headers.get("origin");
+    const host = req.headers.get("host");
     ensure(
-      origin ===
-        (demo
-          ? "http://" + req.headers.get("host")
-          : new URL(env.APP_ORIGIN).origin),
+      demo
+        ? origin === "http://" + host || origin === "https://" + host
+        : origin === new URL(env.APP_ORIGIN).origin,
       "Unexpected origin.",
     );
     const who = await actor(req);
+    await remember(who);
     if (req.headers.get("content-type")?.startsWith("image/")) {
       ensure(who?.admin, "Admin access required.");
       const source = Buffer.from(await req.arrayBuffer());

@@ -1,0 +1,11 @@
+node_modules
+.next
+.work
+.data
+.env*
+!.env.example
+*.log
+*.zip
+
+# Old offline demo of the previous design
+Daily-Routine-Demo.html

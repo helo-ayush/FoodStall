@@ -1,0 +1,2107 @@
+/* Orders, meal pass, profile, dialogs, bag and the token screen. */
+
+/* ---------- Simple pages ---------- */
+.shop .pageTitle {
+  margin: 4px 0 22px;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  animation: rise 0.6s var(--ease) both;
+}
+.shop .pageTitle::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 7px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--brand), var(--sun));
+  transform-origin: left;
+  animation: growX 0.8s var(--ease) 0.25s both;
+}
+.shop .subTitle {
+  margin: 36px 0 14px;
+  font-size: 27px;
+}
+.shop .empty.card {
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: var(--card);
+}
+
+/* ---------- My orders ---------- */
+.shop .liveOrder {
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: 0 20px 46px rgba(92, 62, 32, 0.14);
+}
+.shop .liveOrder > header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 26px;
+  background: linear-gradient(120deg, #94603d, #663c23);
+  color: var(--surface);
+}
+.shop .liveOrder.ready > header {
+  background: linear-gradient(120deg, #5d7d58, #3b5537);
+}
+.shop .liveOrder > header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -60px;
+  width: 250px;
+  height: 250px;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+  animation: turn 40s linear infinite;
+}
+/* The token is a little torn ticket. */
+.shop .liveOrder > header > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  min-width: 116px;
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  rotate: -4deg;
+  mask:
+    radial-gradient(circle 9px at 0 50%, #0000 96%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle 9px at 100% 50%, #0000 96%, #000) right / 51% 100%
+      no-repeat;
+}
+.shop .liveOrder.ready > header > div:first-child {
+  animation: pulseSize 1.4s ease-in-out infinite;
+}
+.shop .liveOrder header small {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.shop .liveOrder header strong {
+  font-family: var(--display);
+  font-size: 50px;
+  line-height: 1.02;
+  color: var(--brand);
+}
+.shop .liveOrder.ready header strong {
+  color: var(--green);
+}
+.shop .liveOrder header h3 {
+  font-size: 26px;
+}
+.shop .liveOrder header p {
+  font-size: 13.5px;
+}
+.shop .liveOrder header span {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 12px;
+  font-weight: 700;
+}
+.shop .progress {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 22px 10px 16px;
+}
+.shop .progress::before,
+.shop .progress::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: calc(12.5% + 10px);
+  width: calc(75% - 20px);
+  height: 6px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+.shop .progress::after {
+  background: linear-gradient(90deg, var(--green), #86a878);
+  transform-origin: left;
+  transform: scaleX(var(--done));
+  transition: transform 0.8s var(--ease);
+  animation: growX 1s var(--ease);
+}
+.shop .progress li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 12px;
+}
+.shop .progress i {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  background: var(--tint);
+}
+.shop .progress .done i {
+  background: var(--green);
+  color: var(--surface);
+}
+.shop .progress .now {
+  color: var(--ink);
+}
+.shop .progress .now i {
+  background: var(--brand);
+  color: var(--surface);
+  animation: ripple 1.6s infinite;
+}
+.shop .progress .now svg {
+  animation: hop 1.1s ease-in-out infinite;
+}
+.shop .orderLines {
+  padding: 2px 24px 14px;
+}
+.shop .orderLines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 2px dashed var(--line);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.shop .orderLines li > span:first-child b {
+  display: inline-block;
+  min-width: 34px;
+  margin-right: 6px;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  text-align: center;
+  font-size: 12px;
+}
+.shop .orderLines li > span:last-child {
+  font-weight: 700;
+}
+.shop .orderLines small {
+  display: block;
+  margin-left: 44px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.shop .liveOrder > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 24px;
+  border-top: 2px dashed var(--line-2);
+  background: var(--brand-50);
+}
+.shop .liveOrder footer b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 24px;
+}
+.shop .liveOrder footer .stamp {
+  font-family: var(--body);
+}
+.shop .pastOrder {
+  margin-bottom: 12px;
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--card);
+  transition:
+    box-shadow 0.25s,
+    translate 0.3s var(--spring);
+}
+.shop .pastOrder[data-reveal] {
+  transition:
+    opacity 0.6s var(--ease) calc(var(--i, 0) * 60ms),
+    translate 0.7s var(--spring) calc(var(--i, 0) * 60ms),
+    box-shadow 0.25s;
+}
+.shop .pastOrder:hover {
+  box-shadow: 0 16px 32px rgba(92, 62, 32, 0.15);
+}
+.shop .pastOrder summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.shop .pastOrder summary::-webkit-details-marker {
+  display: none;
+}
+.shop .pastOrder summary > b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 66px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--brand-50), var(--brand-100));
+  color: var(--brand-700);
+  font-family: var(--display);
+  font-size: 19px;
+}
+.shop .pastOrder summary > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.shop .pastOrder summary small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.shop .pastOrder summary > strong {
+  font-family: var(--display);
+  font-size: 18px;
+}
+.shop .pastOrder summary svg {
+  flex: none;
+  transition: rotate 0.35s var(--spring);
+}
+.shop .pastOrder[open] summary svg {
+  rotate: 180deg;
+}
+.shop .pastOrder[open] > :not(summary) {
+  animation: rise 0.45s var(--ease);
+}
+.shop .pastOrder > .btn {
+  margin: 0 22px 18px;
+}
+
+/* ---------- Meal pass ---------- */
+.shop .passHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 26px;
+  padding: 44px 40px;
+  border-radius: 40px;
+  background: var(--pattern-light), radial-gradient(80% 100% at 85% 20%, rgba(255, 240, 210, 0.16), transparent 70%), linear-gradient(130deg, #7b4c30, #452c1d);
+  color: var(--surface);
+}
+.shop .passHero > div:first-child > * {
+  animation: rise 0.7s var(--ease) both;
+}
+.shop .passHero .stamp {
+  background: var(--sun);
+  color: var(--ink);
+}
+.shop .passHero h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  animation-delay: 0.08s;
+}
+.shop .passHero h1 em {
+  display: block;
+  color: #f2d594;
+  font-style: normal;
+}
+.shop .passHero p {
+  max-width: 520px;
+  color: rgba(253, 248, 236, 0.86);
+  animation-delay: 0.16s;
+}
+.shop .passArt {
+  position: relative;
+  height: 250px;
+}
+.shop .passArt img {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 7px solid var(--surface);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 22px 40px rgba(30, 18, 8, 0.45);
+  animation:
+    land 0.8s var(--spring) both,
+    floaty 6s ease-in-out 1s infinite;
+}
+.shop .passArt img:nth-child(1) {
+  top: 30px;
+  left: 30%;
+  z-index: 2;
+}
+.shop .passArt img:nth-child(2) {
+  top: 0;
+  left: 2%;
+  width: 130px;
+  height: 130px;
+  animation-delay: 0.15s, 2s;
+}
+.shop .passArt img:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  width: 138px;
+  height: 138px;
+  animation-delay: 0.3s, 3s;
+}
+.shop .myPass {
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: var(--card);
+}
+.shop .myPass.off {
+  opacity: 0.7;
+}
+.shop .myPass header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 24px;
+  background: linear-gradient(120deg, #5d7d58, #3b5537);
+  color: var(--surface);
+}
+.shop .myPass.off header {
+  background: #9d8d7c;
+}
+.shop .myPass header h3 {
+  font-size: 23px;
+}
+.shop .myPass header small {
+  color: rgba(255, 255, 255, 0.85);
+}
+.shop .myPass header .stamp {
+  background: var(--surface);
+  color: var(--ink);
+}
+.shop .myPass > p {
+  padding: 18px 24px;
+}
+.shop .myPass ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 20px 24px 14px;
+}
+.shop .myPass li {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px dashed var(--line-2);
+  border-radius: 50%;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 12px;
+  transition: scale 0.3s var(--spring);
+}
+.shop .myPass li:hover {
+  scale: 1.15;
+}
+.shop .myPass li.got {
+  border: 0;
+  background: var(--green);
+  color: var(--surface);
+  rotate: -8deg;
+}
+.shop .myPass li.due {
+  border: 3px solid var(--brand);
+  color: var(--brand-700);
+  animation: ripple 1.6s infinite;
+}
+.shop .myPass li.missed {
+  background: var(--red-50);
+  border-color: transparent;
+  color: var(--red);
+}
+.shop .myPass li.holiday {
+  background: var(--sun-50);
+  border-color: var(--sun);
+}
+.shop .myPass footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 24px;
+  border-top: 2px dashed var(--line);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.shop .planGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+}
+.shop .planCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: var(--card);
+}
+.shop .planCard[data-reveal] {
+  transition:
+    opacity 0.6s var(--ease) calc(var(--i, 0) * 90ms),
+    translate 0.75s var(--spring) calc(var(--i, 0) * 90ms),
+    transform 0.4s var(--spring),
+    box-shadow 0.3s;
+}
+.shop .planCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 50px rgba(92, 62, 32, 0.19);
+}
+.shop .planPhoto {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: var(--brand-50);
+}
+.shop .planPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    scale 0.8s var(--ease),
+    rotate 0.8s var(--ease);
+}
+.shop .planCard:hover .planPhoto img {
+  scale: 1.12;
+  rotate: 2deg;
+}
+.shop .planPhoto .badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
+.shop .planText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px 24px;
+}
+.shop .planText h3 {
+  font-size: 24px;
+}
+.shop .planText > p {
+  flex: 1;
+  color: var(--muted);
+  font-size: 13px;
+}
+.shop .planText ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.shop .planText li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--tint);
+}
+.shop .planPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--line-2);
+}
+.shop .planPrice b {
+  font-family: var(--display);
+  font-size: 36px;
+  line-height: 1;
+}
+.shop .planPrice del {
+  color: var(--muted);
+}
+.shop .planPrice small {
+  margin-left: auto;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--green-50);
+  color: var(--green-600);
+  font-weight: 700;
+}
+
+/* ---------- Profile ---------- */
+.shop .rewards {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 18px;
+  padding: 28px;
+  border-radius: 36px;
+  background: var(--pattern-light), linear-gradient(125deg, #9a6440, #60371f);
+  color: var(--surface);
+  box-shadow: 0 22px 44px rgba(96, 55, 31, 0.28);
+}
+.shop .rewards::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -110px;
+  right: -90px;
+  width: 300px;
+  height: 300px;
+  border: 40px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+/* A glint runs across the card now and then. */
+.shop .rewards::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  animation: glint 5s var(--ease) 1s infinite;
+}
+.shop .rewards header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.shop .bigAvatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 74px;
+  height: 74px;
+  border-radius: 26px;
+  background: var(--surface);
+  color: var(--brand-700);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 34px;
+  rotate: -6deg;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.16);
+}
+.shop .rewards h1 {
+  font-size: 34px;
+}
+.shop .rewards ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+.shop .rewards li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 6px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.shop .rewards li b {
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.shop .level {
+  margin-top: 20px;
+}
+.shop .level > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.shop .level > div b {
+  margin-left: auto;
+}
+.shop .level > span {
+  display: block;
+  height: 14px;
+  margin: 9px 0;
+  padding: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.shop .level > span::after {
+  content: "";
+  display: block;
+  width: calc(var(--to) * 100%);
+  min-width: 8px;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--sun);
+  transform-origin: left;
+  animation: growX 1.3s var(--ease) 0.3s both;
+}
+.shop .panelCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 24px;
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: var(--card);
+}
+.shop .panelCard h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+}
+.shop .panelCard h3 svg {
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--green-50);
+  color: var(--green);
+}
+.shop .panelCard .switch {
+  align-self: stretch;
+}
+.shop .stamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-self: stretch;
+  max-width: 360px;
+}
+.shop .stamps li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2.5px dashed var(--line-2);
+  border-radius: 50%;
+  color: var(--muted);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 18px;
+}
+.shop .stamps li.got {
+  border: 0;
+  background: linear-gradient(135deg, var(--mark-1), var(--mark-2));
+  color: var(--surface);
+  rotate: -10deg;
+  box-shadow: 0 5px 0 rgba(96, 55, 31, 0.32);
+  animation: land 0.5s var(--spring) both;
+}
+
+/* ---------- Ask-again and order placed ---------- */
+.shop .lastPick {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--sun-50);
+}
+.shop .modal.doneModal .modalBody {
+  padding: 0;
+}
+.shop div.done {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 34px 26px 24px;
+  background: linear-gradient(var(--green-50), var(--surface) 210px);
+  text-align: center;
+}
+.shop .done > .btn.wide {
+  margin-top: 14px;
+}
+.shop .done h2 {
+  font-size: 32px;
+}
+.shop .done > small {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.shop .bigToken {
+  padding: 4px 38px;
+  border: 3px dashed var(--brand);
+  border-radius: 30px;
+  background: var(--brand-50);
+  font-family: var(--display);
+  font-size: 86px;
+  line-height: 1.15;
+  color: var(--brand);
+  animation: land 0.7s var(--spring) 0.35s both;
+}
+.shop .passTitle {
+  font-size: 22px;
+}
+.shop .doneTags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.shop .doneIcon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--red-50);
+  color: var(--red);
+}
+.shop .tick {
+  width: 96px;
+  height: 96px;
+  animation: land 0.5s var(--spring) both;
+}
+.shop .tick circle {
+  fill: var(--green);
+}
+.shop .tick path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: draw 0.5s var(--ease) 0.35s forwards;
+}
+.shop .confetti {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 9px;
+  height: 13px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* ---------- Extras sheet (also used at the counter) ---------- */
+.customize .modalFrame {
+  position: relative;
+}
+.customize .modalBody {
+  background: var(--bg) var(--pattern);
+}
+.customize .closeRound {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition:
+    rotate 0.3s var(--spring),
+    scale 0.3s var(--spring);
+}
+.customize .closeRound:hover {
+  rotate: 90deg;
+  scale: 1.08;
+}
+.customHead {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  margin: -18px -22px 16px;
+  padding: 20px 22px;
+  border-radius: 0 0 32px 32px;
+  background: var(--surface);
+  box-shadow: var(--card);
+}
+.customHead .cover {
+  display: block;
+  height: 240px;
+  margin: -20px -22px 14px;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+}
+.customHead .cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: zoomOut 1.1s var(--ease);
+}
+.customHead > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.customize:not(.hasCover) .customHead > div {
+  padding-right: 48px;
+}
+.customHead h2 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+.customHead b {
+  flex: none;
+  padding: 2px 16px;
+  border-radius: 99px;
+  background: var(--sun);
+  font-family: var(--display);
+  font-size: 22px;
+}
+.customHead p,
+.customHead small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.choiceGroup {
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 16px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--card);
+}
+/* Floated so the white card wraps the heading too. */
+.choiceGroup legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  float: left;
+  gap: 10px;
+  width: 100%;
+  padding: 0 2px 12px;
+}
+.choiceGroup legend > span {
+  display: flex;
+  flex-direction: column;
+}
+.choiceGroup legend b {
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.2;
+}
+.choiceGroup legend small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.choiceGroup legend em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: var(--surface);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 11px;
+}
+.choiceGroup legend em.met {
+  background: var(--green);
+  animation: land 0.35s var(--spring);
+}
+.choiceGroup legend em.optional {
+  background: var(--tint);
+  color: var(--muted);
+}
+.choiceGroup > div {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.choiceGroup label {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 66px;
+  padding: 11px 12px 11px 14px;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s,
+    translate 0.3s var(--spring);
+}
+.choiceGroup label:hover:not(.off) {
+  border-color: var(--green-line);
+  translate: 0 -2px;
+}
+.choiceGroup label.on {
+  border-color: var(--green);
+  background: var(--green-50);
+  box-shadow: 0 4px 0 var(--green-line);
+}
+.choiceGroup label.off {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.choiceGroup label > span {
+  grid-area: 1 / 1;
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.choiceGroup label > em {
+  grid-area: 2 / 1;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.choiceGroup label.on > em {
+  color: var(--green-600);
+}
+.choiceGroup input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.choiceGroup label > i {
+  grid-area: 1 / 2 / 3 / 3;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--line-2);
+  border-radius: 9px;
+  background: var(--surface);
+  color: transparent;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    scale 0.35s var(--spring);
+}
+.choiceGroup label.one > i {
+  border-radius: 50%;
+}
+.choiceGroup label.on > i {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+  scale: 1.12;
+}
+.choiceGroup input:focus-visible + i {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.cookNoteField {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--card);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.cookNoteField input {
+  font-weight: 400;
+}
+.packHint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.customize .modalFoot .errorText {
+  margin-bottom: 8px;
+}
+.customFoot {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+.customFoot .stepper {
+  height: 54px;
+}
+.customFoot .btn {
+  flex: 1;
+  justify-content: space-between;
+  min-height: 54px;
+  font-size: 16px;
+}
+.customFoot .btn b {
+  font-family: var(--display);
+  font-size: 21px;
+}
+
+/* The profile page: big doors to everywhere else. */
+.shop .shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.shop .shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--card);
+  transition:
+    translate 0.35s var(--spring),
+    box-shadow 0.3s;
+}
+.shop .shortcuts a:hover {
+  translate: 0 -4px;
+  box-shadow: 0 20px 34px rgba(92, 62, 32, 0.16);
+}
+.shop .shortcuts i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--brand-50);
+  color: var(--brand);
+  font-style: normal;
+  transition:
+    rotate 0.35s var(--spring),
+    background-color 0.3s,
+    color 0.3s;
+}
+.shop .shortcuts a:hover i {
+  rotate: -8deg;
+  background: var(--brand);
+  color: var(--surface);
+}
+.shop .shortcuts span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.shop .shortcuts b {
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.25;
+}
+.shop .shortcuts small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.shop .shortcuts a > svg {
+  flex: none;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .shop .shortcuts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+}
+
+.shop .pastOrder summary small {
+  white-space: normal;
+}
+.shop .orderLines li.sumRow {
+  color: var(--muted);
+  font-size: 13px;
+}
+.shop .droppedOrder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--red-50);
+}
+.shop .droppedOrder b {
+  font-family: var(--display);
+  font-size: 18px;
+  color: var(--red);
+}
+.shop .droppedOrder p {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.bagStop {
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: var(--red-50);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+/* The free choices of a meal pass, asked before paying. */
+.passAsk {
+  margin-bottom: 14px;
+  color: var(--ink-2);
+}
+.passDish {
+  margin: 14px 0 8px;
+  font-size: 19px;
+}
+.shop .passAtCounter {
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--tint);
+  font-weight: 700;
+  text-align: center;
+}
+.shop .dishInfo .hindi {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.shop .menuSection > header h3 small {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+/* Eat here or takeaway, asked at checkout. */
+.bag .eatPick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.bag .eatPick button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 14px 8px 12px;
+  border: 2px solid var(--line-2);
+  border-radius: 20px;
+  text-align: center;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    box-shadow 0.25s,
+    translate 0.25s var(--spring);
+}
+.bag .eatPick button:hover {
+  translate: 0 -2px;
+  border-color: var(--brand);
+}
+.bag .eatPick i {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--brand-50);
+  color: var(--brand);
+  font-style: normal;
+}
+.bag .eatPick b {
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.2;
+}
+.bag .eatPick small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.bag .eatPick button[aria-checked="true"] {
+  border-color: var(--brand);
+  background: var(--brand-50);
+  box-shadow: 0 4px 0 var(--brand);
+}
+.bag .eatPick button[aria-checked="true"] i {
+  background: var(--brand);
+  color: var(--surface);
+  animation: pop 0.45s var(--spring);
+}
+/* Pressed "order" before choosing: the two cards shake to ask. */
+.bag .eatPick button.asking {
+  border-color: var(--brand);
+  animation: shake 0.5s ease;
+}
+@keyframes shake {
+  20% {
+    translate: -7px 0;
+  }
+  45% {
+    translate: 6px 0;
+  }
+  70% {
+    translate: -4px 0;
+  }
+}
+
+/* ---------- Bag drawer ---------- */
+.bag .modalHead {
+  padding: 20px 20px 36px 22px;
+  border: 0;
+  background: var(--pattern-light), linear-gradient(120deg, #94603d, #663c23);
+  color: var(--surface);
+}
+.bag .modalHead h2 {
+  font-size: 32px;
+}
+.bag .modalHead .iconBtn {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.bag .modalHead .iconBtn:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.bag .modalBody {
+  position: relative;
+  margin-top: -20px;
+  padding: 14px 12px;
+  border-radius: 26px 26px 0 0;
+  background: var(--bg) var(--pattern);
+}
+.bag .bagCard {
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--card);
+  animation: rise 0.5s var(--ease) both;
+}
+.bag .bagCard:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.bag .bagCard:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.bag .bagCard:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.bag .bagCard:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.bag .bagCard h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+/* How far to go before the next code opens up. */
+.bag .nudge {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 24px;
+  background: var(--sun);
+  font-weight: 600;
+  font-size: 13px;
+  animation: popIn 0.45s var(--spring);
+}
+.bag .nudge span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bag .nudge i {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.bag .nudge i::after {
+  content: "";
+  display: block;
+  width: calc(var(--to) * 100%);
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ink);
+  transform-origin: left;
+  transition: width 0.6s var(--spring);
+  animation: growX 0.8s var(--ease);
+}
+.bag .modeSwitch {
+  width: 100%;
+}
+.bag .tablePick {
+  margin-top: 14px;
+}
+.bag .tablePick > span {
+  font-weight: 700;
+  font-size: 13px;
+}
+.bag .tablePick small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.bag .tablePick > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bag .tablePick button {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--line);
+  border-radius: 15px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 17px;
+  transition:
+    scale 0.3s var(--spring),
+    background-color 0.2s;
+}
+.bag .tablePick button:hover {
+  border-color: var(--brand);
+  scale: 1.1;
+}
+.bag .tablePick button[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--surface);
+  box-shadow: 0 4px 0 var(--brand-700);
+}
+.bag .bagLines li {
+  display: flex;
+  gap: 13px;
+  padding: 0 0 15px;
+  margin-bottom: 15px;
+  border-bottom: 2px dashed var(--line);
+}
+.bag .bagLines li > img,
+.bag .bagLines li > .noPicture {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  object-fit: cover;
+  font-size: 24px;
+}
+.bag .bagLines li > div:nth-of-type(1) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.4;
+}
+.bag .bagLines li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+.bag .bagLines b {
+  font-weight: 700;
+}
+.bag .bagLines strong {
+  font-family: var(--display);
+  font-size: 18px;
+}
+.bag .bagLines small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.bag .bagLines .packTag {
+  color: var(--brand-700);
+  font-weight: 700;
+}
+.bag .bagLines .errorText {
+  color: var(--red);
+}
+.bag .editLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-weight: 700;
+  font-size: 11.5px;
+}
+.bag .editLine:hover {
+  background: var(--brand);
+  color: var(--surface);
+}
+.bag .addMore {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 2px dashed var(--green-line);
+  border-radius: 18px;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 13.5px;
+  transition: background-color 0.2s;
+}
+.bag .addMore:hover {
+  background: var(--green-50);
+}
+.bag .codes form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 7px 0 14px;
+  border: 2px dashed var(--line-2);
+  border-radius: 20px;
+}
+.bag .codes form svg {
+  flex: none;
+  color: var(--green);
+}
+.bag .codes form input {
+  border: 0;
+  box-shadow: none;
+  padding: 9px 0;
+}
+.bag .codes form button,
+.bag .codeRow button {
+  flex: none;
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: var(--green);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 12.5px;
+  transition: scale 0.3s var(--spring);
+}
+.bag .codes button:hover:not(:disabled) {
+  scale: 1.08;
+}
+.bag .codes button:disabled {
+  background: var(--tint);
+  color: var(--muted);
+}
+.bag .codeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 11px 12px 11px 14px;
+  border-left: 7px solid var(--green);
+  border-radius: 18px;
+  background: var(--green-50);
+}
+.bag .codeRow span {
+  display: flex;
+  flex-direction: column;
+}
+.bag .codeRow b {
+  letter-spacing: 0.1em;
+  font-size: 13.5px;
+}
+.bag .codeRow small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.bag .applied {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--green-50);
+  color: var(--green-600);
+  animation: popIn 0.45s var(--spring);
+}
+.bag .applied.warn {
+  background: var(--sun-50);
+  color: #7a5a22;
+}
+.bag .applied span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+/* The bill ends in a torn paper edge. */
+.bag .billCard {
+  padding-bottom: 24px;
+  border-radius: 28px 28px 0 0;
+  box-shadow: none;
+  mask: conic-gradient(
+      from -45deg at bottom,
+      #0000,
+      #000 1deg 89deg,
+      #0000 90deg
+    )
+    50% / 16px 100%;
+}
+.bag .billRows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.bag .billRows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bag .billRows dt {
+  color: var(--ink-2);
+}
+.bag .billRows .save dt,
+.bag .billRows .save dd {
+  color: var(--green-600);
+  font-weight: 700;
+}
+.bag .billRows .grand {
+  align-items: baseline;
+  margin-top: 4px;
+  padding-top: 11px;
+  border-top: 2px dashed var(--line-2);
+  font-weight: 800;
+  font-size: 17px;
+}
+.bag .billRows .grand dt {
+  color: var(--ink);
+}
+.bag .billRows .grand dd {
+  font-family: var(--display);
+  font-size: 27px;
+  line-height: 1;
+}
+.bag .saved {
+  margin-top: 12px;
+  padding: 9px;
+  border-radius: 99px;
+  background: linear-gradient(120deg, #5d7d58, #3b5537);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 12.5px;
+  text-align: center;
+}
+.bag .payPick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.bag .payPick button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s,
+    translate 0.3s var(--spring);
+}
+.bag .payPick button:hover {
+  translate: 0 -3px;
+}
+.bag .payPick button[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 5px 0 var(--brand);
+}
+.bag .payPick svg {
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--brand-50);
+  color: var(--brand);
+}
+.bag .payPick button[aria-checked="true"] svg {
+  background: var(--brand);
+  color: var(--surface);
+}
+.bag .payPick span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+.bag .payPick b {
+  font-size: 14px;
+}
+.bag .payPick small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.bag .payPick button[aria-checked="true"] small {
+  color: #d9c4a8;
+}
+.bag .place {
+  justify-content: space-between;
+  min-height: 64px;
+  margin-bottom: 4px;
+  padding-inline: 26px;
+}
+.bag .placeTotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+.bag .placeTotal b {
+  font-family: var(--display);
+  font-size: 23px;
+}
+.bag .placeTotal small {
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.bag .place > span:last-of-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16.5px;
+}
+.bag .place:not(:disabled) > span:last-of-type svg {
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+/* ---------- Sign in and demo payment ---------- */
+.googleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--line-2);
+  transition:
+    translate 0.2s var(--spring),
+    box-shadow 0.2s;
+}
+.googleBtn:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 var(--line-2);
+}
+.googleBtn:active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 var(--line-2);
+}
+.demoNote {
+  color: var(--muted);
+  text-align: center;
+  font-size: 12.5px;
+}
+.accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.accounts button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px 11px 11px;
+  border-radius: 22px;
+  background: var(--tint);
+  text-align: left;
+  transition:
+    background-color 0.2s,
+    translate 0.3s var(--spring);
+}
+.accounts button:hover {
+  background: var(--brand-100);
+  translate: 5px 0;
+}
+.accounts i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, var(--mark-1), var(--mark-2));
+  color: var(--surface);
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 21px;
+}
+.accounts span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.accounts small {
+  color: var(--muted);
+}
+.gateway .modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gateway .modalBody > * {
+  flex: none;
+}
+.demoBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--sun-50);
+  font-weight: 700;
+  font-size: 13px;
+}
+.demoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #452c1d, #8a5a3a);
+  color: var(--surface);
+}
+.demoCard b {
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+.demoCard span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* ---------- Token screen ---------- */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.8vh, 18px);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: clamp(8px, 1.8vh, 18px);
+  background: var(--bg) var(--pattern);
+}
+.board > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 18px);
+  padding: clamp(8px, 1.6vh, 16px) clamp(12px, 2vw, 26px);
+  border-radius: clamp(20px, 3.4vh, 34px);
+  background: var(--pattern-light), linear-gradient(120deg, #94603d, #663c23);
+  color: var(--surface);
+}
+.board > header > img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.board > header > svg,
+.board > header > img {
+  flex: none;
+  width: clamp(36px, 6.4vh, 56px);
+  height: auto;
+  border: 2px solid var(--surface);
+  border-radius: 30%;
+}
+.board > header h1 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(20px, min(3.6vw, 5vh), 44px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.board > header time {
+  padding: 2px 18px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.2);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(16px, min(2.4vw, 4vh), 34px);
+  white-space: nowrap;
+}
+.board > header nav {
+  display: flex;
+  gap: 8px;
+}
+.board > header nav > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: rgba(253, 248, 236, 0.16);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background-color 0.25s;
+}
+.board > header nav > *:hover,
+.board > header nav button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--brand-700);
+}
+.board .boardColumns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(8px, 1.8vh, 18px);
+  min-height: 0;
+}
+.board .boardColumns > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(10px, 2.6vh, 26px);
+  border-radius: clamp(20px, 4vh, 40px);
+  background: var(--surface);
+  box-shadow: var(--card);
+}
+.board .boardColumns > .readyColumn {
+  background: linear-gradient(120deg, #5d7d58, #3b5537);
+  color: var(--surface);
+}
+.board h2 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4em;
+  margin-bottom: clamp(6px, 2vh, 20px);
+  font-size: clamp(18px, min(3vw, 4.6vh), 40px);
+}
+.board h2 svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+.board .tokens {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), calc(var(--tile, 0px) * 1.65));
+  grid-auto-rows: var(--tile, 0px);
+  place-content: start center;
+  gap: calc(var(--tile, 0px) * 0.14);
+  min-height: 0;
+  overflow: hidden;
+}
+.board .tokens b {
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--tile) * 0.27);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-family: var(--display);
+  font-size: calc(var(--tile) * 0.7);
+  line-height: 1;
+  box-shadow: 0 calc(var(--tile) * 0.06) 0 var(--brand-100);
+  animation: land 0.6s var(--spring) both;
+}
+.board .tokens b.queued {
+  background: var(--tint);
+  color: var(--muted);
+  box-shadow: 0 calc(var(--tile) * 0.06) 0 var(--line-2);
+}
+.board .readyColumn .tokens {
+  place-content: center;
+}
+.board .readyColumn .tokens b {
+  background: var(--surface);
+  color: var(--green-600);
+  box-shadow: 0 calc(var(--tile) * 0.07) 0 rgba(0, 0, 0, 0.2);
+  animation:
+    land 0.6s var(--spring) both,
+    glow 1.8s ease-in-out 1s infinite;
+}
+/* A glow rather than a bounce, so a full board never spills over. */
+@keyframes glow {
+  50% {
+    filter: brightness(1.04) drop-shadow(0 0 14px rgba(253, 248, 236, 0.75));
+  }
+}
+.board .tokens p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-size: clamp(16px, 3vh, 26px);
+  opacity: 0.7;
+}
+
+@keyframes glint {
+  0%,
+  60% {
+    transform: translateX(-100%);
+  }
+  85%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 760px) {
+  .shop .passHero {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+    border-radius: 32px;
+  }
+  .shop .passArt {
+    height: 170px;
+  }
+  .shop .passArt img {
+    width: 140px;
+    height: 140px;
+  }
+  .shop .passArt img:nth-child(1) {
+    left: calc(50% - 70px);
+  }
+  .shop .passArt img:nth-child(2),
+  .shop .passArt img:nth-child(3) {
+    width: 100px;
+    height: 100px;
+  }
+}
+@media (max-width: 640px) {
+  .shop .liveOrder > header {
+    gap: 14px;
+    padding: 18px 16px;
+  }
+  .shop .liveOrder > header > div:first-child {
+    min-width: 96px;
+    padding: 10px 14px;
+  }
+  .shop .liveOrder header strong {
+    font-size: 40px;
+  }
+  .shop .liveOrder header h3 {
+    font-size: 22px;
+  }
+  .shop .orderLines,
+  .shop .liveOrder > footer {
+    padding-inline: 16px;
+  }
+  .shop .progress i {
+    width: 44px;
+    height: 44px;
+  }
+  .shop .progress::before,
+  .shop .progress::after {
+    top: 41px;
+  }
+  .shop .rewards {
+    padding: 22px 18px;
+    border-radius: 30px;
+  }
+}
+@media (max-width: 380px) {
+  .choiceGroup > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (orientation: portrait) {
+  .board .boardColumns {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .board > header nav span {
+    display: none;
+  }
+  .board > header nav > * {
+    padding: 0;
+  }
+}
+@media (max-width: 520px) {
+  .board > header {
+    gap: 8px;
+  }
+  /* The name matters more than the logo on a narrow screen. */
+  .board > header > svg,
+  .board > header > img {
+    display: none;
+  }
+  .board > header h1 {
+    font-size: 17px;
+  }
+  .board > header time {
+    padding: 2px 10px;
+    font-size: 14px;
+  }
+  .board > header nav {
+    gap: 4px;
+  }
+  .board > header nav > * {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+/* Phones show the time already. */
+@media (max-width: 360px) {
+  .board > header time {
+    display: none;
+  }
+}

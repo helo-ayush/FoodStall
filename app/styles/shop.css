@@ -1,0 +1,2160 @@
+/* The home page and the nav. Scoped so it never leaks into the counter. */
+
+@property --from {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fbf1dc;
+}
+@property --to {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2dcb0;
+}
+
+/* ---------- Frame ---------- */
+.shop {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+.shop .wrap {
+  width: min(1240px, 100% - 32px);
+  margin-inline: auto;
+}
+.shop .wrap.narrow {
+  width: min(720px, 100% - 32px);
+}
+.shop .page {
+  flex: 1;
+  min-height: 70vh;
+  padding: 100px 0 64px;
+}
+.shop.home .page {
+  padding-top: 0;
+}
+
+/* ---------- The nav ---------- */
+.shop .island {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: padding 0.45s var(--ease);
+}
+.shop .islandBody {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--bg) var(--pattern);
+  pointer-events: auto;
+  transition:
+    max-width 0.6s var(--ease),
+    border-radius 0.5s var(--ease),
+    background-color 0.35s,
+    box-shadow 0.35s;
+}
+.shop .island.onHero .islandBody {
+  background: transparent;
+  color: var(--ink);
+}
+.shop .island.floating {
+  padding: 10px 12px;
+}
+.shop .island.floating .islandBody {
+  max-width: 1000px;
+  border-radius: 30px;
+  background: rgba(253, 248, 236, 0.94);
+  backdrop-filter: blur(18px) saturate(1.5);
+  color: var(--ink);
+  box-shadow: 0 14px 36px rgba(92, 62, 32, 0.18), inset 0 0 0 1px var(--line-2);
+}
+/* A thin line shows how far down the page you are. */
+@supports (animation-timeline: scroll()) {
+  .shop .island.floating .islandBody::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--sun), var(--brand));
+    transform-origin: left;
+    animation: growX linear both;
+    animation-timeline: scroll(root);
+  }
+}
+.shop .islandRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(1240px, 100% - 32px);
+  margin-inline: auto;
+  padding: 16px 0;
+  transition:
+    width 0.6s var(--ease),
+    padding 0.45s var(--ease);
+  color: var(--ink);
+}
+.shop .island.floating .islandRow {
+  width: calc(100% - 20px);
+  padding: 9px 0;
+}
+.shop .logo {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+}
+.shop .logo img,
+.shop .logo > svg {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(92, 62, 32, 0.22);
+  transition: rotate 0.5s var(--spring);
+}
+.shop .logo:hover > img,
+.shop .logo:hover > svg {
+  rotate: -12deg;
+}
+.shop .logo span {
+  display: flex;
+  flex-direction: column;
+  max-width: 230px;
+  margin-left: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 0.45s var(--ease),
+    margin 0.45s var(--ease),
+    opacity 0.25s;
+}
+.shop .island.floating .logo span {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+.shop .logo b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.shop .logo small {
+  overflow: hidden;
+  font-size: 11.5px;
+  opacity: 0.75;
+  text-overflow: ellipsis;
+}
+.shop .find {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: 0 4px 18px rgba(92, 62, 32, 0.09), inset 0 0 0 1px var(--line);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.25s,
+    color 0.3s;
+}
+.shop .island.floating .find {
+  background: var(--tint);
+  color: var(--muted);
+  box-shadow: none;
+}
+.shop .island .find:focus-within {
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: 0 0 0 4px rgba(220, 174, 92, 0.5);
+}
+.shop .find svg {
+  flex: none;
+}
+.shop .find input {
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.shop .find:focus-within input {
+  color: var(--ink);
+}
+.shop .find input::-webkit-search-cancel-button {
+  display: none;
+}
+.shop .findHint {
+  position: absolute;
+  left: 46px;
+  right: 14px;
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: 13.5px;
+}
+.shop .findHint b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--ink);
+  animation: hintUp 0.5s var(--spring) both;
+}
+.shop .island.floating .find:not(:focus-within) .findHint b {
+  color: var(--ink);
+}
+
+.shop .modeSwitch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  flex: none;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--tint);
+  color: var(--ink);
+  transition: background-color 0.3s;
+}
+.shop .modeSwitch .thumb {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / var(--n));
+  border-radius: 99px;
+  background: var(--brand);
+  box-shadow: 0 3px 0 var(--brand-700);
+  translate: calc(var(--at) * 100%) 0;
+  transition:
+    translate 0.5s var(--spring),
+    background-color 0.3s;
+}
+.shop .modeSwitch a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 4px 16px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+.shop .modeSwitch[data-none] .thumb {
+  opacity: 0;
+}
+.shop .modeSwitch a[aria-current="page"] {
+  color: var(--surface);
+}
+.shop .island.onHero:not(.floating) .modeSwitch {
+  background: rgba(253, 248, 236, 0.85);
+  color: var(--ink);
+}
+.shop .island.onHero:not(.floating) .modeSwitch .thumb {
+  background: var(--brand);
+  box-shadow: 0 3px 0 var(--brand-700);
+}
+.shop .island.floating .modeSwitch {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.shop .me {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 4px 18px rgba(92, 62, 32, 0.12);
+  transition:
+    scale 0.35s var(--spring),
+    background-color 0.3s,
+    color 0.3s;
+}
+.shop .me:hover {
+  scale: 1.1;
+}
+.shop .island.floating .me {
+  background: var(--tint);
+  color: var(--ink);
+  box-shadow: none;
+}
+.shop .me i {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2.500px solid var(--surface);
+  border-radius: 50%;
+  background: var(--green);
+  animation: beat 1.8s ease-in-out infinite;
+}
+.shop .bagButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 14.5px;
+  box-shadow: 0 4px 0 var(--brand-700);
+  transition:
+    translate 0.2s var(--spring),
+    box-shadow 0.2s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.shop .bagButton:hover {
+  translate: 0 -2px;
+}
+.shop .bagButton:active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 var(--brand-700);
+}
+.shop .bagButton b {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 5px;
+  border: 2px solid var(--surface);
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 11.5px;
+  animation: pop 0.45s var(--spring);
+}
+
+/* Category chips slide out of the pill once the menu is on screen. */
+.shop .dock {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.shop .dock > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.shop .island.floating .dock:has(.catBar.show) {
+  grid-template-rows: 1fr;
+}
+.shop .catBar nav {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  margin: 0 12px;
+  padding: 0 0 11px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.shop .catBar nav::-webkit-scrollbar {
+  display: none;
+}
+.shop .catBar .slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 0);
+  height: 38px;
+  border-radius: 99px;
+  background: var(--brand);
+  translate: var(--x, 0) 0;
+  transition:
+    translate 0.55s var(--spring),
+    width 0.4s var(--ease);
+}
+.shop .catBar nav button {
+  position: relative;
+  flex: 1 0 auto;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink-2);
+  transition: color 0.25s;
+}
+.shop .catBar nav button:hover {
+  color: var(--brand);
+}
+.shop .catBar nav button.on {
+  color: var(--surface);
+}
+
+/* ---------- Banners and notices ---------- */
+.shop .banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 13px 18px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  animation: rise 0.5s var(--ease) both;
+}
+.shop .banner > svg {
+  flex: none;
+}
+.shop .banner span {
+  flex: 1;
+}
+.shop .banner.warn {
+  background: var(--sun-50);
+  border: 2px solid var(--sun);
+}
+.shop .banner.closed {
+  background: var(--ink);
+  color: var(--surface);
+}
+.shop .notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  background: var(--sun);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.shop .notice svg {
+  flex: none;
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+/* ---------- The stage ---------- */
+.shop .stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 104px 0 46px;
+  border-radius: 0 0 56px 56px;
+  background: var(--pattern), radial-gradient(90% 70% at 74% 46%, rgba(253, 248, 236, 0.85), transparent 70%), linear-gradient(150deg, var(--from), var(--to));
+  color: var(--ink);
+  transition:
+    --from 0.8s var(--ease),
+    --to 0.8s var(--ease);
+}
+.shop .stageWord {
+  position: absolute;
+  z-index: -1;
+  right: -1vw;
+  bottom: -4vw;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(90px, 19vw, 300px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(143, 85, 50, 0.09);
+  translate: calc(var(--sy, 0) * -0.25px) 0;
+  animation: wordIn 0.9s var(--ease) both;
+}
+.shop .stageInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+  width: min(1240px, 100% - 32px);
+  margin-inline: auto;
+}
+.shop .openNow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border-radius: 99px;
+  background: rgba(143, 85, 50, 0.12);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.shop .openNow i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4f8a57;
+  animation: ping 1.8s infinite;
+}
+.shop .openNow.shut i {
+  background: var(--red);
+  animation: none;
+}
+.shop .stageCopy > .openNow {
+  animation: rise 0.7s var(--ease) both;
+}
+.shop .stage h1 {
+  margin: 18px 0 22px;
+  font-size: clamp(46px, 5.7vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-shadow: 0 4px 0 rgba(255, 252, 244, 0.7);
+}
+.shop .stage h1 > span {
+  display: block;
+}
+.shop .stage h1 b {
+  display: inline-block;
+  font-weight: 800;
+  animation: word 0.9s var(--spring) both;
+}
+.shop .stage h1 > span:first-child b:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.shop .stage h1 > span:last-child b {
+  color: var(--brand);
+  animation-delay: 0.2s;
+}
+.shop .stage h1 > span:last-child b:nth-child(2) {
+  animation-delay: 0.28s;
+}
+.shop .stage h1 > span:last-child b:nth-child(3) {
+  animation-delay: 0.36s;
+}
+.shop .stageDish {
+  max-width: 460px;
+  min-height: 158px;
+  animation: swapIn 0.55s var(--ease) both;
+}
+.shop .stageDish h2 {
+  font-size: 28px;
+}
+.shop .stageDish p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: 3.1em;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.shop .stageDish > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+.shop .stagePrice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1;
+}
+.shop .stagePrice del {
+  font-size: 19px;
+  opacity: 0.6;
+}
+.shop .stageAdd {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: var(--surface);
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 6px 0 var(--brand-700);
+  transition:
+    translate 0.2s var(--spring),
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+.shop .stageAdd:hover:not(:disabled) {
+  translate: 0 -3px;
+  background: var(--brand-600);
+  box-shadow: 0 9px 0 var(--brand-700);
+}
+.shop .stageAdd:active:not(:disabled) {
+  translate: 0 4px;
+  box-shadow: 0 2px 0 var(--brand-700);
+}
+.shop .stageAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  border-bottom: 2px solid rgba(143, 85, 50, 0.4);
+  font-weight: 700;
+  font-size: 14px;
+  animation: rise 0.7s var(--ease) 0.5s both;
+}
+.shop .stageAll svg {
+  animation: nudgeDown 1.6s ease-in-out infinite;
+}
+
+.shop .stageArt {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1 / 1.08;
+  margin-inline: auto;
+}
+.shop .halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed rgba(143, 85, 50, 0.35);
+  animation:
+    land 0.9s var(--spring) both,
+    turn 60s linear infinite;
+}
+.shop .halo::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: rgba(253, 248, 236, 0.6);
+}
+.shop .hero-plate {
+  position: absolute;
+  top: 9%;
+  left: 9%;
+  width: 82%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 10px solid var(--surface);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 30px 54px rgba(92, 62, 32, 0.3);
+  translate: 0 calc(var(--sy, 0) * 0.07px);
+  animation: spinIn 0.9s var(--spring) both;
+}
+.shop .hero-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  transition:
+    scale 0.7s var(--ease),
+    rotate 0.7s var(--ease);
+}
+.shop .hero-plate:hover img {
+  scale: 1.09;
+  rotate: 7deg;
+}
+.shop .hero-plate.cut {
+  top: 2%;
+  left: 2%;
+  width: 96%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.shop .hero-plate.cut img {
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 26px 26px rgba(92, 62, 32, 0.34));
+}
+.shop .chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 14px 28px rgba(92, 62, 32, 0.22);
+  animation:
+    land 0.7s var(--spring) 0.5s both,
+    floaty 5s ease-in-out 1.4s infinite;
+}
+.shop .chip.one {
+  left: -2%;
+  top: 22%;
+}
+.shop .chip.one svg {
+  color: var(--brand);
+}
+.shop .chip.two {
+  right: 0;
+  top: 66%;
+  animation-delay: 0.7s, 2.6s;
+}
+.shop .chip.two svg {
+  color: var(--green);
+}
+.shop .stagePicks {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 99px;
+  background: rgba(253, 248, 236, 0.7);
+  backdrop-filter: blur(10px);
+  translate: -50% 0;
+}
+.shop .stagePicks button {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  transition: scale 0.35s var(--spring);
+}
+.shop .stagePicks button:hover {
+  scale: 1.12;
+}
+.shop .stagePicks img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--surface);
+  object-fit: cover;
+  opacity: 0.82;
+  transition: opacity 0.2s;
+}
+.shop .stagePicks button.on img,
+.shop .stagePicks button:hover img {
+  opacity: 1;
+}
+.shop .stagePicks svg {
+  position: absolute;
+  inset: -5px;
+  width: 64px;
+  height: 64px;
+  rotate: -90deg;
+}
+.shop .stagePicks circle {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 129;
+}
+.shop .stagePicks circle.run {
+  animation: ring linear both;
+}
+
+/* ---------- Section headings ---------- */
+.shop .block {
+  padding-top: 52px;
+}
+.shop .heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.shop .heading > div:first-child > span {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: var(--brand-100);
+  color: var(--brand-700);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.shop .heading h2 {
+  margin-top: 8px;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.shop .railNav {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Category tiles ---------- */
+.shop .tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+.shop .tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  padding: 18px 16px;
+  border-radius: 30px;
+  text-align: left;
+  transform: perspective(700px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+}
+.shop .tile.c0 {
+  background: #f3dcc2;
+}
+.shop .tile.c1 {
+  background: #f4e3b0;
+}
+.shop .tile.c2 {
+  background: #dbe3c4;
+}
+.shop .tile.c3 {
+  background: #efd5cb;
+}
+.shop .tile.c4 {
+  background: #d8ded6;
+}
+.shop .tile.c5 {
+  background: #e6dae0;
+}
+.shop .tile[data-reveal] {
+  transition:
+    opacity 0.55s var(--ease) calc(var(--i, 0) * 70ms),
+    translate 0.8s var(--spring) calc(var(--i, 0) * 70ms),
+    transform 0.25s var(--ease),
+    box-shadow 0.3s;
+}
+.shop .tile:hover {
+  box-shadow: 0 22px 36px rgba(92, 62, 32, 0.2);
+}
+.shop .tile b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.12;
+}
+.shop .tile small {
+  margin-top: 5px;
+  font-weight: 600;
+  font-size: 11.5px;
+  opacity: 0.65;
+}
+.shop .tile > span {
+  position: absolute;
+  z-index: -1;
+  right: -16%;
+  bottom: -10%;
+  width: 96%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 6px solid rgba(253, 248, 236, 0.9);
+  box-shadow: 0 14px 26px rgba(92, 62, 32, 0.22);
+  transition:
+    scale 0.55s var(--spring),
+    rotate 0.7s var(--ease);
+}
+.shop .tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shop .tile:hover > span {
+  scale: 1.13;
+  rotate: -14deg;
+}
+
+/* ---------- Coupons ---------- */
+.shop .coupons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 18px;
+}
+.shop .coupon {
+  --stub: 160px;
+  --bite: 14px;
+  display: grid;
+  grid-template-columns: var(--stub) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 30px;
+  color: var(--surface);
+  /* Two bites out of the edges, where the stub tears off. */
+  mask:
+    radial-gradient(circle var(--bite) at var(--stub) 0, #0000 98%, #000) top /
+      100% 51% no-repeat,
+    radial-gradient(circle var(--bite) at var(--stub) 100%, #0000 98%, #000)
+      bottom / 100% 51% no-repeat;
+}
+.shop .coupon.tone0 {
+  background: linear-gradient(120deg, #5d7d58, #3f5b3d);
+}
+.shop .coupon.tone1 {
+  background: linear-gradient(120deg, #94603d, #6a3f26);
+}
+.shop .coupon.tone2 {
+  background: linear-gradient(120deg, #a96a52, #7f4535);
+}
+.shop .coupon[data-reveal] {
+  transition:
+    opacity 0.6s var(--ease) calc(var(--i, 0) * 90ms),
+    translate 0.8s var(--spring) calc(var(--i, 0) * 90ms),
+    scale 0.35s var(--spring);
+}
+.shop .coupon:hover {
+  scale: 1.02;
+}
+.shop .couponBig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 8px;
+  border-right: 3px dashed rgba(255, 255, 255, 0.45);
+  line-height: 1;
+}
+.shop .couponBig b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 52px;
+  color: #f6dda6;
+  transition: scale 0.4s var(--spring);
+}
+.shop .coupon:hover .couponBig b {
+  scale: 1.15;
+}
+.shop .couponBig span {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.shop .couponText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 22px;
+}
+.shop .couponText h3 {
+  font-size: 23px;
+}
+.shop .couponText p {
+  flex: 1;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 13px;
+}
+.shop .couponText button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 14px 6px 15px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 11.5px;
+  transition:
+    translate 0.25s var(--spring),
+    box-shadow 0.25s;
+}
+.shop .couponText button b {
+  margin-right: 6px;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+}
+.shop .couponText button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Favourites ---------- */
+.shop .loved {
+  margin-top: 56px;
+  padding: 44px 0 34px;
+  border-radius: 56px;
+  background: var(--pattern) #ecddbd;
+  color: var(--ink);
+}
+.shop .loved .heading > div:first-child > span {
+  background: var(--sun);
+  color: var(--ink);
+}
+.shop .loved .iconBtn {
+  border-color: transparent;
+  background: var(--surface);
+  color: var(--ink);
+}
+.shop .loved .iconBtn:hover:not(:disabled) {
+  background: var(--brand);
+  color: var(--surface);
+}
+.shop .swipe {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  margin: -14px -8px -24px;
+  padding: 14px 8px 30px;
+  scroll-padding-inline: 8px;
+}
+.shop .swipe::-webkit-scrollbar {
+  display: none;
+}
+.shop .swipe > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+.shop .loved .dish {
+  width: 280px;
+  color: var(--ink);
+}
+
+/* ---------- Moving band ---------- */
+.shop .marquee {
+  overflow: hidden;
+  margin: 34px -20px 0;
+  padding: 16px 0;
+  rotate: -1.4deg;
+  background: var(--sun);
+}
+.shop .marquee > div {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+.shop .marquee span {
+  display: flex;
+}
+.shop .marquee b {
+  display: flex;
+  align-items: center;
+  font-family: var(--display);
+  font-size: 22px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.shop .marquee b::after {
+  content: "✦";
+  margin: 0 28px;
+  color: var(--brand);
+}
+
+/* ---------- Menu ---------- */
+.shop #menu {
+  padding-top: 56px;
+  scroll-margin-top: 30px;
+}
+.shop .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.shop .filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 17px;
+  border-radius: 99px;
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 12.5px;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 var(--line-2);
+  transition:
+    translate 0.2s var(--spring),
+    box-shadow 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.shop .filters button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 5px 0 var(--line-2);
+}
+.shop .filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 3px 0 var(--brand);
+}
+.shop .menuSection {
+  padding-bottom: 30px;
+  scroll-margin-top: 138px;
+}
+.shop .menuSection > header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.shop .menuSection h3 {
+  font-size: clamp(22px, 2.6vw, 30px);
+}
+.shop .menuSection header i {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--line-2), transparent);
+}
+.shop .menuSection header span {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: var(--tint);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.shop .dishGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+/* Dish cards */
+.shop .dish {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(92, 62, 32, 0.09);
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+}
+.shop .dish[data-reveal] {
+  transition:
+    opacity 0.55s var(--ease) calc(var(--i, 0) * 70ms),
+    translate 0.8s var(--spring) calc(var(--i, 0) * 70ms),
+    transform 0.25s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.shop .dish:hover {
+  box-shadow: 0 28px 48px rgba(92, 62, 32, 0.19);
+}
+.shop .dishPhoto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  background: var(--brand-50);
+}
+.shop .dishOpen {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.shop .dishOpen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    scale 0.8s var(--ease),
+    filter 0.3s;
+}
+.shop .dish:hover .dishOpen img {
+  scale: 1.12;
+}
+.shop .noPicture,
+.bag .noPicture {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 44px;
+  color: var(--brand);
+  background: var(--brand-50);
+}
+.shop .dishBadges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+.shop .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(78, 50, 26, 0.18);
+}
+.shop .badge.hot {
+  background: var(--sun);
+}
+.shop .badge.new {
+  background: var(--blue);
+  color: var(--surface);
+}
+.shop .badge.save {
+  background: var(--green);
+  color: var(--surface);
+}
+.shop .heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: 0 4px 12px rgba(78, 50, 26, 0.16);
+  transition:
+    scale 0.3s var(--spring),
+    color 0.2s;
+}
+.shop .heart:hover {
+  scale: 1.18;
+  color: var(--red);
+}
+.shop .heart.on {
+  background: var(--red);
+  color: var(--surface);
+}
+.shop .heart.on svg {
+  animation: beat 0.5s var(--spring);
+}
+.shop .soldTag {
+  position: absolute;
+  inset: auto 12px 12px;
+  padding: 7px;
+  border-radius: 99px;
+  background: rgba(58, 42, 31, 0.86);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 12px;
+  text-align: center;
+}
+.shop .dish.gone .dishOpen img {
+  filter: grayscale(1) opacity(0.6);
+}
+.shop .dishInfo {
+  flex: 1;
+  padding: 16px 18px 8px;
+}
+.shop .dishInfo h3 {
+  font-size: 20px;
+}
+.shop .dishInfo h3 button {
+  text-align: left;
+  font: inherit;
+  transition: color 0.2s;
+}
+.shop .dishInfo h3 button:hover {
+  color: var(--brand);
+}
+.shop .dishInfo p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.shop .dishNotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.shop .dishNotes span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.shop .dishNotes .low {
+  color: var(--red);
+  font-weight: 700;
+}
+.shop .dishBuy {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 70px;
+  padding: 0 18px 12px;
+}
+.shop .dishBuy .priceTag {
+  flex-wrap: wrap;
+  line-height: 42px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 24px;
+}
+.shop .dishBuy del {
+  font-size: 15px;
+}
+.shop .add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.shop .add small {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.shop .addBtn,
+.shop .addCount,
+.shop .addSold {
+  width: 106px;
+  height: 42px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.shop .addBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--green-50);
+  color: var(--green);
+  box-shadow: 0 4px 0 var(--green-line);
+  transition:
+    translate 0.2s var(--spring),
+    box-shadow 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.shop .addBtn svg {
+  transition: rotate 0.35s var(--spring);
+}
+.shop .addBtn:hover {
+  translate: 0 -2px;
+  background: var(--green);
+  color: var(--surface);
+  box-shadow: 0 6px 0 var(--green-600);
+}
+.shop .addBtn:hover svg {
+  rotate: 90deg;
+}
+.shop .addBtn:active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 var(--green-600);
+}
+.shop .addCount {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--green);
+  color: var(--surface);
+  box-shadow: 0 4px 0 var(--green-600);
+  animation: land 0.35s var(--spring);
+}
+.shop .addCount button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 100%;
+}
+.shop .addCount button:hover:not(:disabled) {
+  background: var(--green-600);
+}
+.shop .addCount button:disabled {
+  opacity: 0.35;
+}
+.shop .addCount b {
+  flex: 1;
+  text-align: center;
+  animation: pop 0.35s var(--spring);
+}
+.shop .addSold {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Scroll reveal */
+.shop [data-reveal] {
+  opacity: 0;
+  translate: 0 36px;
+  transition:
+    opacity 0.6s var(--ease) calc(var(--i, 0) * 70ms),
+    translate 0.8s var(--spring) calc(var(--i, 0) * 70ms);
+}
+.shop [data-reveal][data-seen] {
+  opacity: 1;
+  translate: 0 0;
+}
+/* Entrances wait until the loading screen starts to open. */
+body:has(.splash:not(.lift)) .shop * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Side bag, bag bar, live order ---------- */
+.shop .menuLayout {
+  display: block;
+}
+.shop .sideCart {
+  display: none;
+}
+.shop .bagBar {
+  position: fixed;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(560px, 100% - 24px);
+  padding: 11px 12px 11px 24px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--surface);
+  text-align: left;
+  translate: -50% 0;
+  box-shadow: 0 18px 38px rgba(58, 40, 26, 0.36);
+  animation: barUp 0.55s var(--spring);
+}
+.shop .bagBar > span:first-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.shop .bagBar b {
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.8;
+  animation: fade 0.3s;
+}
+.shop .bagBar small {
+  font-weight: 800;
+  font-size: 18px;
+}
+.shop .bagBar > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--brand);
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.shop .bagBar svg {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+.shop .liveCard {
+  position: fixed;
+  left: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px 9px 9px;
+  border-radius: 99px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px rgba(78, 50, 26, 0.24);
+  animation: barUp 0.6s var(--spring);
+  transition: scale 0.3s var(--spring);
+}
+.shop .liveCard:hover {
+  scale: 1.04;
+}
+.shop .liveCard i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--surface);
+  animation: ripple 1.6s infinite;
+}
+.shop .liveCard.ready i {
+  background: var(--green);
+}
+.shop .liveCard span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.shop .liveCard small {
+  color: var(--muted);
+}
+
+/* Leave room so the floating order card never hides the last button. */
+.shop:has(.liveCard) .page {
+  padding-bottom: 120px;
+}
+/* Nor the last line of the footer. */
+@media (min-width: 861px) {
+  .shop:has(.liveCard) .foot {
+    padding-bottom: 96px;
+  }
+}
+@media (max-width: 1179px) {
+  .shop:has(.liveCard.lifted) .foot {
+    padding-bottom: 170px;
+  }
+}
+
+/* ---------- Footer ---------- */
+.shop .foot {
+  overflow: hidden;
+  padding: 54px 0 26px;
+  border-radius: 56px 56px 0 0;
+  background: var(--pattern-light) var(--ink);
+  color: #dccab0;
+}
+.shop .foot .wrap:first-child {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 28px;
+}
+.shop .foot h4 {
+  margin-bottom: 12px;
+  color: var(--sun);
+  font-size: 15px;
+}
+.shop .foot div > span,
+.shop .foot div > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+}
+.shop .foot a {
+  transition:
+    color 0.2s,
+    translate 0.3s var(--spring);
+}
+.shop .foot a:hover {
+  color: var(--sun);
+  translate: 5px 0;
+}
+.shop .footBrand b {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1;
+  color: #fbf1dc;
+}
+.shop .footBrand p {
+  margin-top: 8px;
+}
+.shop .footLine {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes word {
+  from {
+    opacity: 0;
+    translate: 0 70%;
+    rotate: 8deg;
+  }
+}
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translateX(14vw);
+  }
+}
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes spinIn {
+  from {
+    opacity: 0;
+    scale: 0.55;
+    rotate: -130deg;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes ring {
+  from {
+    stroke-dashoffset: 129;
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    scale: 0.45;
+  }
+}
+@keyframes floaty {
+  50% {
+    transform: translateY(-11px);
+  }
+}
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 138, 87, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(79, 138, 87, 0);
+  }
+}
+@keyframes ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(143, 85, 50, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(143, 85, 50, 0);
+  }
+}
+@keyframes pulseSize {
+  50% {
+    scale: 1.06;
+  }
+}
+@keyframes wiggle {
+  0%,
+  82%,
+  100% {
+    transform: rotate(0);
+  }
+  86% {
+    transform: rotate(14deg);
+  }
+  90% {
+    transform: rotate(-10deg);
+  }
+  94% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes hintUp {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes beat {
+  50% {
+    scale: 1.4;
+  }
+}
+@keyframes barUp {
+  from {
+    opacity: 0;
+    transform: translateY(90px);
+  }
+}
+@keyframes nudge {
+  50% {
+    translate: 5px 0;
+  }
+}
+@keyframes nudgeDown {
+  50% {
+    translate: 0 4px;
+  }
+}
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes growX {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes zoomOut {
+  from {
+    scale: 1.18;
+  }
+}
+
+/* ---------- Wide screens: the bag sits beside the menu ---------- */
+@media (min-width: 1180px) {
+  .shop .menuLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 26px;
+    align-items: start;
+  }
+  .shop .dishGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shop .sideCart {
+    position: sticky;
+    top: 138px;
+    display: block;
+    margin-top: 46px;
+    padding: 22px;
+    border-radius: 30px;
+    background: var(--surface);
+    box-shadow: 0 18px 40px rgba(92, 62, 32, 0.12);
+  }
+  .shop .sideCart > header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .shop .sideCart h3 {
+    font-size: 24px;
+  }
+  .shop .sideCart > header span {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .shop .sideEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 30px 10px;
+    border: 2px dashed var(--line-2);
+    border-radius: 22px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+  }
+  .shop .sideEmpty svg {
+    color: var(--brand);
+    animation: bob 3s ease-in-out infinite;
+  }
+  .shop .sideEmpty b {
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+  .shop .sideCart ul {
+    max-height: max(150px, calc(100vh - 470px));
+    overflow-y: auto;
+  }
+  .shop .sideCart li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line-2);
+    animation: rise 0.45s var(--ease) both;
+  }
+  .shop .sideCart li > div:first-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.4;
+  }
+  .shop .sideCart li b {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .shop .sideCart li small {
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .shop .sideCart li strong {
+    font-size: 13px;
+  }
+  .shop .sideTotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 16px 0 14px;
+  }
+  .shop .sideTotal span {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+  }
+  .shop .sideTotal small {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 11.5px;
+  }
+  .shop .sideTotal b {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 800;
+  }
+  .shop .bagBar {
+    display: none;
+  }
+}
+@media (max-width: 1179px) {
+  .shop .liveCard.lifted {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 1100px) {
+  .shop .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shop .tile {
+    aspect-ratio: 1;
+  }
+  .shop .tile > span {
+    width: 68%;
+    right: -8%;
+    bottom: -12%;
+  }
+}
+@media (max-width: 960px) {
+  .shop .stageInner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .shop .stageCopy {
+    text-align: center;
+  }
+  .shop .stageDish {
+    margin-inline: auto;
+  }
+  .shop .stageDish > div {
+    justify-content: center;
+  }
+  .shop .stageArt {
+    order: -1;
+    max-width: 440px;
+  }
+  .shop .stageAll {
+    display: none;
+  }
+  .shop .foot .wrap:first-child {
+    grid-template-columns: 1fr 1fr;
+  }
+  .shop .footBrand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 860px) {
+  .shop .page {
+    padding-top: 184px;
+  }
+  .shop .islandRow {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .shop .logo {
+    flex: 1;
+  }
+  .shop .find {
+    order: 5;
+    flex: none;
+    width: 100%;
+    height: 44px;
+  }
+  .shop .topMode {
+    display: grid;
+    order: 4;
+    width: 100%;
+  }
+  .shop .me {
+    width: 44px;
+    height: 44px;
+  }
+  .shop .bagButton {
+    height: 44px;
+    padding: 0 16px;
+  }
+  /* Once floating, everything fits on one line. */
+  .shop .island.floating {
+    padding: 8px;
+  }
+  .shop .island.floating .islandBody {
+    border-radius: 26px;
+  }
+  .shop .island.floating .islandRow {
+    flex-wrap: nowrap;
+    width: calc(100% - 14px);
+    padding: 7px 0;
+    gap: 7px;
+  }
+  .shop .island.floating .logo,
+  .shop .island.floating .topMode {
+    display: none;
+  }
+  .shop .island.floating .find {
+    order: 0;
+    flex: 1;
+    width: auto;
+  }
+  .shop .menuSection {
+    scroll-margin-top: 122px;
+  }
+  .shop .stage {
+    padding: 176px 0 30px;
+    border-radius: 0 0 38px 38px;
+  }
+  .shop .foot {
+    padding-bottom: 130px;
+    border-radius: 38px 38px 0 0;
+  }
+  .shop .loved {
+    border-radius: 38px;
+  }
+  body:has(.shop .bagBar) .toast {
+    bottom: 100px;
+  }
+}
+@media (max-width: 640px) {
+  .shop .wrap,
+  .shop .wrap.narrow,
+  .shop .stageInner,
+  .shop .islandRow {
+    width: calc(100% - 24px);
+  }
+  .shop .stage h1 {
+    margin: 12px 0 14px;
+    font-size: clamp(38px, 11.6vw, 56px);
+  }
+  .shop .stageArt {
+    max-width: min(248px, 66vw);
+  }
+  .shop .hero-plate {
+    border-width: 7px;
+  }
+  .shop .chip {
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
+  .shop .stagePicks {
+    gap: 7px;
+    padding: 7px 9px;
+  }
+  .shop .stagePicks button {
+    width: 42px;
+    height: 42px;
+  }
+  .shop .stagePicks svg {
+    width: 52px;
+    height: 52px;
+  }
+  .shop .stageDish {
+    min-height: 0;
+  }
+  .shop .stageDish h2 {
+    font-size: 24px;
+  }
+  .shop .stageDish p {
+    min-height: 0;
+    font-size: 13px;
+  }
+  .shop .stageDish > div {
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .shop .stagePrice {
+    font-size: 30px;
+  }
+  .shop .stageAdd {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 13.5px;
+  }
+  .shop .block {
+    padding-top: 40px;
+  }
+  .shop .railNav {
+    display: none;
+  }
+  .shop .tiles {
+    gap: 9px;
+  }
+  .shop .tile {
+    aspect-ratio: 4 / 5;
+    padding: 12px 11px;
+    border-radius: 22px;
+  }
+  .shop .tile b {
+    font-size: 14px;
+  }
+  .shop .tile small {
+    display: none;
+  }
+  .shop .tile > span {
+    width: 84%;
+    border-width: 4px;
+  }
+  .shop .coupon {
+    --stub: 112px;
+  }
+  .shop .couponBig b {
+    font-size: 36px;
+  }
+  .shop .couponText {
+    padding: 18px 16px;
+  }
+  .shop .couponText h3 {
+    font-size: 19px;
+  }
+  .shop .loved {
+    margin-top: 42px;
+    padding: 32px 0 28px;
+  }
+  .shop .loved .dish {
+    width: 232px;
+  }
+  .shop .marquee b {
+    font-size: 17px;
+  }
+  .shop #menu {
+    padding-top: 40px;
+  }
+
+  /* Dishes become rows: words on the left, picture and ADD on the right. */
+  .shop .dishGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .shop .dishGrid .dish {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 130px;
+    grid-template-rows: auto 1fr;
+    column-gap: 14px;
+    min-height: 200px;
+    padding: 15px;
+    border-radius: 26px;
+    transform: none;
+  }
+  .shop .dishGrid .dishPhoto {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: start;
+    width: 130px;
+    height: 130px;
+    aspect-ratio: 1;
+    border-radius: 22px;
+  }
+  .shop .dishGrid .dishInfo {
+    grid-area: 1 / 1;
+    padding: 0;
+  }
+  .shop .dishGrid .dishInfo h3 {
+    font-size: 18px;
+  }
+  .shop .dishGrid .dishBuy {
+    grid-area: 2 / 1;
+    align-self: start;
+    min-height: 0;
+    padding: 8px 0 0;
+  }
+  .shop .dishGrid .dishBuy .priceTag {
+    line-height: 1.4;
+    font-size: 21px;
+  }
+  .shop .dishGrid .add,
+  .shop .dishGrid .addSold {
+    position: absolute;
+    top: 122px;
+    right: 27px;
+  }
+  .shop .dishGrid .dishBadges {
+    top: 6px;
+    left: 6px;
+    gap: 3px;
+  }
+  .shop .dishGrid .badge {
+    padding: 2px 7px;
+    font-size: 9.5px;
+  }
+  .shop .dishGrid .heart {
+    top: 6px;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+  }
+  .shop .dishGrid .soldTag {
+    inset: auto 6px 6px;
+    font-size: 10.5px;
+  }
+  .shop .liveCard span small {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .shop .logo b {
+    font-size: 18px;
+  }
+  .shop .logo small {
+    display: none;
+  }
+  .shop .bagButton span {
+    display: none;
+  }
+}
